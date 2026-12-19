@@ -23,10 +23,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-COPY pyproject.toml ./
+COPY pyproject.toml README.md ./
 COPY src/ ./src/
 RUN pip install --no-cache-dir . \
-    && rm -rf /app/src /app/pyproject.toml /root/.cache /tmp/*
+    && rm -rf /app/src /app/pyproject.toml /app/README.md /root/.cache /tmp/*
 
 COPY --from=frontend-builder /build/frontend/dist ./frontend/dist
 
