@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "urnetwork-reroll"
+version = "0.1.0"
+description = "URnetwork Residential Proxy Reroller — web app, shared core engine, and CLI"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0,<1.0.0",
+    "httpx>=0.27.0,<1.0.0",
+    "pydantic>=2.9.0,<3.0.0",
+    "uvicorn[standard]>=0.32.0,<1.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/giovannizhu/urnetwork-reroll"
+Repository = "https://github.com/giovannizhu/urnetwork-reroll"
+Issues = "https://github.com/giovannizhu/urnetwork-reroll/issues"
+
+[project.scripts]
+urnetwork-reroll = "urnetwork_reroll.cli.main:main"
+
+[dependency-groups]
+dev = [
+    "playwright>=1.50.0,<2.0.0",
+    "pytest>=8.3.0,<9.0.0",
+    "pytest-asyncio>=1.0.0,<2.0.0",
+    "ruff>=0.8.0,<1.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/urnetwork_reroll"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-m 'not e2e'"
+markers = [
+    "e2e: full-stack Playwright browser tests against the built frontend and real FastAPI server",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

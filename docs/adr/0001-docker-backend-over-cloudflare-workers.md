@@ -1,0 +1,3 @@
+# Dockerized Python backend over Cloudflare Workers
+
+We run the backend as a Dockerized Python (FastAPI) service behind Cloudflare proxy rather than deploying it on Cloudflare Workers. Probing URnetwork proxies requires making HTTPS requests *through* an HTTP/HTTPS proxy (for `https://my.ippure.com/v1/info` and HTTPS proxy channel verification), which Cloudflare Workers cannot do because `fetch()` has no custom proxy option and `cloudflare:sockets` `startTls()` does not support `expectedServerHostname`. Running a Python container also lets the web service and CLI share a single core engine and stream long-running Hunts over SSE cleanly (with periodic keepalive pings to stay under Cloudflare's 100s read timeout).

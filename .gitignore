@@ -1,0 +1,31 @@
+# Local secrets & exploratory URnetwork frontend bundles (NEVER commit)
+.token
+js/
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Frontend / Node
+node_modules/
+frontend/dist/
+.vite/
+
+# OS / Editor / Local tooling
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+.impeccable/

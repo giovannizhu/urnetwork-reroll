@@ -1,0 +1,43 @@
+# Sensitive local credentials & URnetwork discovery bundles (NEVER copy into Docker context)
+.token
+js/
+.env
+.env.*
+
+# Version control & editor artifacts
+.git
+.gitignore
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Python virtualenvs, caches & build artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Frontend local dependencies & build output (compiled fresh in builder stage)
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Tests & docs not needed at runtime
+.github/
+.impeccable/
+tests/
+docs/
+AGENTS.md
+CLAUDE.md
+CONTRIBUTING.md
+GLOSSARY.md
+README.md
+README.zh-CN.md
