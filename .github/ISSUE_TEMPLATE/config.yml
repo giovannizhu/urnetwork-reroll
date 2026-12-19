@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全漏洞私密上报 / Report a Security Vulnerability
+    url: https://github.com/giovannizhu/urnetwork-reroll/security/advisories/new
+    about: 切勿在公开 Issue 中报告安全问题或泄露凭证，请走 GitHub Security Advisory。
+  - name: 在线体验社区实例 / Live Community Instance
+    url: https://reroll.mindstream.site/
+    about: 直接在线使用 URnetwork 家宽代理抽卡工具（零持久化纯内存会话）。

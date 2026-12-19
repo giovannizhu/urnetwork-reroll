@@ -1,0 +1,55 @@
+name: Bug 反馈 / Bug Report
+description: 报告程序缺陷、异常报错或界面问题 / Report a bug or unexpected behavior
+title: "[Bug]: "
+labels: ["needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **安全提醒 / Security Notice**
+        > 请**绝对不要**在 Issue 中粘贴真实的 URnetwork **授权码**、JWT、`https_proxy_url`、`.env` 或 API Key！提交截图与日志前请务必脱敏。
+  - type: dropdown
+    id: surface
+    attributes:
+      label: 出现问题的端 / Component
+      options:
+        - 社区在线实例 (reroll.mindstream.site)
+        - 自托管 Docker Web 应用
+        - 命令行工具 CLI (urnetwork-reroll)
+        - 文档 / 其他
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述 / Description
+      description: 简洁描述发生了什么，以及你预期的行为。
+      placeholder: 例如：选择日本节点发起抽卡任务后，第 2 次抽卡页面卡在...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to Reproduce
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 运行环境与脱敏日志 / Environment & Sanitized Logs
+      description: 浏览器/系统版本、Docker 镜像版本或 CLI 版本（请确保已移除所有敏感信息）。
+      placeholder: |
+        - 浏览器/OS:
+        - 版本/镜像 Tag:
+        - 脱敏后的报错信息:
+  - type: checkboxes
+    id: sanitized
+    attributes:
+      label: 提交前安全确认 / Privacy Check
+      options:
+        - label: 我已确认内容中不含任何真实授权码、JWT、代理地址或 API Key / I confirm no real credentials or proxy URLs are included.
+          required: true

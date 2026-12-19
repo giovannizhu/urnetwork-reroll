@@ -1,9 +1,9 @@
 services:
   urnetwork-reroll:
+    image: ghcr.io/giovannizhu/urnetwork-reroll:latest
     build:
       context: .
       dockerfile: Dockerfile
-    image: urnetwork-reroll:local
     restart: unless-stopped
     ports:
       - "${HOST_BIND:-127.0.0.1}:${PORT:-8000}:8000"

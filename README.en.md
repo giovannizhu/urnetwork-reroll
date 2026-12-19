@@ -54,10 +54,10 @@ A bilingual (`zh`/`en`) web app, shared Python core engine, and CLI for inspecti
 
 2. Review `.env` (defaults bind safely to `127.0.0.1:8000` with `TRUST_CF_CONNECTING_IP=false`).
 
-3. Build and start the container:
+3. Pull the pre-built image and start the container (append `--build` to compile locally from source):
 
    ```bash
-   docker compose up -d --build
+   docker compose up -d
    ```
 
 4. Open `http://127.0.0.1:8000` in your browser, paste a fresh **Auth Code** (`授权码`) from URnetwork's homepage, and connect.
@@ -88,10 +88,10 @@ Run a **Hunt** targeting the United States (up to 15 **Rolls**) with structured 
 uv run urnetwork-reroll --auth-code "<YOUR_AUTH_CODE>" --country US --max-tries 15 --yes --json
 ```
 
-Run the CLI directly from the built Docker image without installing Python locally:
+Run the CLI directly from the pre-built Docker image without installing Python locally:
 
 ```bash
-docker run --rm -it urnetwork-reroll:local urnetwork-reroll --check-only
+docker run --rm -it ghcr.io/giovannizhu/urnetwork-reroll:latest urnetwork-reroll --check-only
 ```
 
 CLI authentication options:

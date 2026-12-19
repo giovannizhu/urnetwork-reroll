@@ -1,0 +1,24 @@
+name: 功能建议 / Feature Request
+description: 提出新功能想法、筛选规则改进或体验优化 / Suggest an enhancement or new feature
+title: "[Feature]: "
+labels: ["needs-triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 使用场景与痛点 / Problem or Use Case
+      description: 描述你希望解决什么问题。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案 / Proposed Solution
+      description: 你希望它如何工作？对 Web、CLI 还是核心引擎生效？
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 备选方案或补充信息 / Additional Context
+      description: 可选：你考虑过的其他方案、相关截图或参考链接。

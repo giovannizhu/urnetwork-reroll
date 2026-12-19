@@ -54,10 +54,10 @@
 
 2. 检查 `.env` 配置（默认安全绑定在 `127.0.0.1:8000`，且 `TRUST_CF_CONNECTING_IP=false`）。
 
-3. 构建并启动容器：
+3. 拉取预构建镜像并启动容器（如需从源码本地编译，追加 `--build`）：
 
    ```bash
-   docker compose up -d --build
+   docker compose up -d
    ```
 
 4. 在浏览器打开 `http://127.0.0.1:8000`，粘贴从 URnetwork 主页复制的新鲜**授权码**即可连接。
@@ -88,10 +88,10 @@ uv run urnetwork-reroll --check-only
 uv run urnetwork-reroll --auth-code "<YOUR_AUTH_CODE>" --country US --max-tries 15 --yes --json
 ```
 
-也可以直接通过已构建的 Docker 镜像运行 CLI，无需本机安装 Python：
+也可以直接通过预构建的 Docker 镜像运行 CLI，无需本机安装 Python：
 
 ```bash
-docker run --rm -it urnetwork-reroll:local urnetwork-reroll --check-only
+docker run --rm -it ghcr.io/giovannizhu/urnetwork-reroll:latest urnetwork-reroll --check-only
 ```
 
 CLI 认证方式说明：
